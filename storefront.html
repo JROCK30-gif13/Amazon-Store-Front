@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jordan Puleio | Tech Picks ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF3CAC;
+    --purple: #784BA0;
+    --blue: #2B86C5;
+    --yellow: #FFD93D;
+    --mint: #6EFACC;
+    --dark: #0D0D1A;
+    --card-bg: #ffffff;
+    --text-dark: #111;
+    --text-muted: #666;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f0f0f8;
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--dark);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid rgba(255,255,255,0.06);
+  }
+
+  .avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--pink);
+  }
+
+  .avatar-placeholder {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: 2px solid var(--pink);
+    flex-shrink: 0;
+  }
+
+  .header-text h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.3px;
+  }
+
+  .header-text p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+
+  .tiktok-badge {
+    margin-left: auto;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0D0D1A 0%, #1a0533 40%, #0a1628 100%);
+    padding: 60px 40px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,60,172,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: 80px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(43,134,197,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,217,61,0.15);
+    border: 1px solid rgba(255,217,61,0.4);
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .hero h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h2 span {
+    background: linear-gradient(90deg, var(--pink), var(--mint));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    margin-top: 14px;
+    color: rgba(255,255,255,0.5);
+    font-size: 16px;
+    max-width: 480px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-top: 2px;
+  }
+
+  /* PRODUCTS SECTION */
+  .section {
+    padding: 52px 40px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--dark);
+    letter-spacing: -0.5px;
+  }
+
+  .section-count {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    transition: transform 0.3s cubic-bezier(.23,1,.32,1), box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.14);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.10s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.20s; }
+  .card:nth-child(5) { animation-delay: 0.25s; }
+  .card:nth-child(6) { animation-delay: 0.30s; }
+
+  .card-img-wrap {
+    position: relative;
+    height: 200px;
+    background: #f7f7fc;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 16px;
+    transition: transform 0.4s ease;
+  }
+
+  .card:hover .card-img-wrap img {
+    transform: scale(1.06);
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: white;
+  }
+
+  .badge-hot { background: linear-gradient(135deg, #FF3CAC, #FF6B35); }
+  .badge-best { background: linear-gradient(135deg, #784BA0, #2B86C5); }
+  .badge-new { background: linear-gradient(135deg, #6EFACC, #2B86C5); color: var(--dark); }
+  .badge-pick { background: linear-gradient(135deg, #FFD93D, #FF6B35); color: var(--dark); }
+
+  .card-body {
+    padding: 18px 18px 0;
+    flex: 1;
+  }
+
+  .card-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.2;
+    letter-spacing: -0.2px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  .stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+  }
+
+  .star-row {
+    display: flex;
+    gap: 1px;
+  }
+
+  .star { color: #FFD93D; font-size: 13px; }
+  .star.empty { color: #ddd; }
+
+  .rating-num {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .price {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--dark);
+    margin-top: 10px;
+  }
+
+  .card-footer {
+    padding: 14px 18px 18px;
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .btn-buy {
+    flex: 1;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 0;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: opacity 0.2s, transform 0.15s;
+    letter-spacing: 0.2px;
+  }
+
+  .btn-buy:hover {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+
+  .btn-view {
+    background: #f0f0f8;
+    color: var(--dark);
+    border: none;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .btn-view:hover {
+    background: #e0e0f0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    text-align: center;
+    padding: 28px;
+    color: rgba(255,255,255,0.35);
+    font-size: 13px;
+    margin-top: 20px;
+  }
+
+  footer span {
+    color: var(--pink);
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 14px 20px; }
+    .hero { padding: 40px 20px 50px; }
+    .section { padding: 36px 20px; }
+    .hero-stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="avatar-placeholder">👤</div>
+  <div class="header-text">
+    <h1>Jordan Puleio</h1>
+    <p>Sharing my favorite everyday tech ⚡ Clean setups, smart gadgets & things actually worth buying</p>
+  </div>
+  <div class="tiktok-badge">🎵 TikTok Creator</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">✨ Amazon Storefront</div>
+  <h2>My Everyday<br><span>Tech Picks</span></h2>
+  <p class="hero-sub">All the gear I actually use and love. Every product is hand-picked and tested — no fluff, just the good stuff. 🔥</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Top Picks</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4.6★</div>
+      <div class="stat-label">Avg Rating</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Tested</div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-title">Featured Products</div>
+    <div class="section-count">6 picks</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- Echo Dot -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://m.media-amazon.com/images/I/71JB6hM6Z6L._AC_SL1000_.jpg" alt="Echo Dot 5th Gen" onerror="this.src='https://placehold.co/300x200?text=Echo+Dot'">
+        <div class="card-badge badge-hot">🔥 Hot</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Echo Dot (5th Gen)</div>
+        <div class="card-desc">Smart speaker with Alexa for music and home control.</div>
+        <div class="stars">
+          <div class="star-row">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+          </div>
+          <span class="rating-num">(4.7)</span>
+        </div>
+        <div class="price">$49.99</div>
+      </div>
+      <div class="card-footer">
+        <a class="btn-buy" href="https://www.amazon.com/s?k=Echo+Dot+5th+Gen" target="_blank">🛒 Buy Now</a>
+        <a class="btn-view" href="https://www.amazon.com/s?k=Echo+Dot+5th+Gen" target="_blank">View</a>
+      </div>
+    </div>
+
+    <!-- AirPods Pro -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://m.media-amazon.com/images/I/61SUj2aKoEL._AC_SL1500_.jpg" alt="AirPods Pro 2nd Gen" onerror="this.src='https://placehold.co/300x200?text=AirPods+Pro'">
+        <div class="card-badge badge-best">⭐ Best Seller</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">AirPods Pro (2nd Gen)</div>
+        <div class="card-desc">Top-tier sound with active noise cancellation.</div>
+        <div class="stars">
+          <div class="star-row">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <span class="rating-num">(4.8)</span>
+        </div>
+        <div class="price">$199.99</div>
+      </div>
+      <div class="card-footer">
+        <a class="btn-buy" href="https://www.amazon.com/s?k=AirPods+Pro+2nd+Gen" target="_blank">🛒 Buy Now</a>
+        <a class="btn-view" href="https://www.amazon.com/s?k=AirPods+Pro+2nd+Gen" target="_blank">View</a>
+      </div>
+    </div>
+
+    <!-- Kindle -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://m.media-amazon.com/images/I/61jfXRJhMdL._AC_SL1000_.jpg" alt="Kindle Paperwhite" onerror="this.src='https://placehold.co/300x200?text=Kindle'">
+        <div class="card-badge badge-pick">📚 My Pick</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Kindle Paperwhite</div>
+        <div class="card-desc">Perfect for reading anywhere without glare.</div>
+        <div class="stars">
+          <div class="star-row">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+          </div>
+          <span class="rating-num">(4.7)</span>
+        </div>
+        <div class="price">$139.99</div>
+      </div>
+      <div class="card-footer">
+        <a class="btn-buy" href="https://www.amazon.com/s?k=Kindle+Paperwhite" target="_blank">🛒 Buy Now</a>
+        <a class="btn-view" href="https://www.amazon.com/s?k=Kindle+Paperwhite" target="_blank">View</a>
+      </div>
+    </div>
+
+    <!-- Portable Charger -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://m.media-amazon.com/images/I/61YrFi4dT5L._AC_SL1500_.jpg" alt="Portable Charger" onerror="this.src='https://placehold.co/300x200?text=Portable+Charger'">
+        <div class="card-badge badge-hot">⚡ Must Have</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Portable Charger</div>
+        <div class="card-desc">Reliable backup battery for travel or daily use.</div>
+        <div class="stars">
+          <div class="star-row">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+          </div>
+          <span class="rating-num">(4.6)</span>
+        </div>
+        <div class="price">$25.99</div>
+      </div>
+      <div class="card-footer">
+        <a class="btn-buy" href="https://www.amazon.com/s?k=Portable+Charger+power+bank" target="_blank">🛒 Buy Now</a>
+        <a class="btn-view" href="https://www.amazon.com/s?k=Portable+Charger+power+bank" target="_blank">View</a>
+      </div>
+    </div>
+
+    <!-- LED Strip Lights -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://m.media-amazon.com/images/I/71PkCPY9WxL._AC_SL1500_.jpg" alt="LED Strip Lights" onerror="this.src='https://placehold.co/300x200?text=LED+Strip'">
+        <div class="card-badge badge-new">✨ New</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">LED Strip Lights</div>
+        <div class="card-desc">Upgrade your setup with customizable lighting.</div>
+        <div class="stars">
+          <div class="star-row">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+          </div>
+          <span class="rating-num">(4.5)</span>
+        </div>
+        <div class="price">$19.99</div>
+      </div>
+      <div class="card-footer">
+        <a class="btn-buy" href="https://www.amazon.com/s?k=LED+Strip+Lights+room" target="_blank">🛒 Buy Now</a>
+        <a class="btn-view" href="https://www.amazon.com/s?k=LED+Strip+Lights+room" target="_blank">View</a>
+      </div>
+    </div>
+
+    <!-- Wireless Charger -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://m.media-amazon.com/images/I/51cpDG8HJEL._AC_SL1500_.jpg" alt="Wireless Charger" onerror="this.src='https://placehold.co/300x200?text=Wireless+Charger'">
+        <div class="card-badge badge-pick">💜 Fave</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Wireless Charger</div>
+        <div class="card-desc">Fast and clean charging without cables.</div>
+        <div class="stars">
+          <div class="star-row">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+          </div>
+          <span class="rating-num">(4.6)</span>
+        </div>
+        <div class="price">$18.99</div>
+      </div>
+      <div class="card-footer">
+        <a class="btn-buy" href="https://www.amazon.com/s?k=Wireless+Charger+Qi" target="_blank">🛒 Buy Now</a>
+        <a class="btn-view" href="https://www.amazon.com/s?k=Wireless+Charger+Qi" target="_blank">View</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Made with <span>♥</span> by Jordan Puleio &nbsp;|&nbsp; © 2026 Tech Storefront &nbsp;|&nbsp; <span>@jordanpuleio</span> on TikTok
+</footer>
+
+</body>
+</html>
